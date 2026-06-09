@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Cube with CSS</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+        
+        .scene {
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+        }
+        
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(-20deg);
+            animation: rotate 10s infinite linear;
+        }
+        
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 前 */
+        .front  { 
+            background: linear-gradient(45deg, rgba(255,0,0,0.7), rgba(255,100,0,0.7));
+            transform: translateZ(100px);
+        }
+        /* 后 */
+        .back   { 
+            background: linear-gradient(45deg, rgba(0,255,0,0.7), rgba(0,150,255,0.7));
+            transform: rotateY(180deg) translateZ(100px);
+        }
+        /* 右 */
+        .right  { 
+            background: linear-gradient(45deg, rgba(255,255,0,0.7), rgba(255,200,0,0.7));
+            transform: rotateY(90deg) translateZ(100px);
+        }
+        /* 左 */
+        .left   { 
+            background: linear-gradient(45deg, rgba(0,0,255,0.7), rgba(150,0,255,0.7));
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+        /* 上 */
+        .top    { 
+            background: linear-gradient(45deg, rgba(255,0,255,0.7), rgba(200,0,200,0.7));
+            transform: rotateX(90deg) translateZ(100px);
+        }
+        /* 下 */
+        .bottom { 
+            background: linear-gradient(45deg, rgba(0,255,255,0.7), rgba(0,200,200,0.7));
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+        
+        @keyframes rotate {
+            from { transform: rotateX(-20deg) rotateY(0deg); }
+            to   { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="cube">
+            <div class="face front">Front</div>
+            <div class="face back">Back</div>
+            <div class="face right">Right</div>
+            <div class="face left">Left</div>
+            <div class="face top">Top</div>
+            <div class="face bottom">Bottom</div>
+        </div>
+    </div>
+</body>
+</html>
